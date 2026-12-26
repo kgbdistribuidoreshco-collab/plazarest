@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Reglas para fase piloto de MesaPlaza OS (Restaurante Plaza).
+// Copia y pega este bloque en:
+//   Firebase Console -> Firestore Database -> Reglas -> Publicar
+//
+// IMPORTANTE:
+// - Permite operar la Carta Digital QR (clientes sin cuenta) y el ERP en vivo.
+// - Cuando pases a producción con múltiples locales de pago, te recomendaré
+//   activar Firebase Authentication + reglas por usuario/rol.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /restaurants/{restaurantId} {
+      allow read, write: if true;
+    }
+    match /system/{docId} {
+      allow read, write: if true;
+    }
+  }
+}

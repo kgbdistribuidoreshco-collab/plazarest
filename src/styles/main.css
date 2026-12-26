@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #faf7f2;
+  color: #1c1917;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #f5f0e8; }
+::-webkit-scrollbar-thumb { background: #d6ccc2; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+
+.bw-print-mode {
+  filter: grayscale(100%) contrast(130%);
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+.bw-print-mode * {
+  color: #000000 !important;
+  border-color: #222222 !important;
+  box-shadow: none !important;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: fadeSlideUp 0.22s ease-out forwards;
+}
+
+@media print {
+  body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+  .no-print, #top-header, #main-nav, #toast-container { display: none !important; }
+
+  body.printing-menu #app-root > *:not(#print-menu-area),
+  body.printing-menu #modal-backdrop {
+    display: none !important;
+  }
+  body.printing-menu #print-menu-area {
+    display: block !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.printing-modal #app-root { display: none !important; }
+  body.printing-modal #modal-backdrop {
+    display: block !important;
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  body.printing-modal #modal-card {
+    box-shadow: none !important;
+    border: 1px solid #000000 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 auto !important;
+  }
+  .print-avoid-break { break-inside: avoid; page-break-inside: avoid; }
+  .price-nowrap { white-space: nowrap !important; }
+}
